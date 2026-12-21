@@ -2,6 +2,34 @@ import { generate, baseGenerator } from "https://cdn.jsdelivr.net/npm/astring@1.
 
 const customGenerator = {
     ...baseGenerator,
+    Program(node, state) {
+        const indent = state.indent.repeat(state.indentLevel);
+        const { lineEnd, writeComments } = state;
+
+        if (writeComments && node.comments != null) {
+            baseGenerator.Program.call(this, { ...node, body: [], trailingComments: null }, state);
+        }
+
+        const body = node.body;
+        let prevEndLine = null;
+
+        for (let i = 0; i < body.length; i++) {
+            const stmt = body[i];
+
+            if (prevEndLine !== null && stmt.loc) {
+                const emptyLines = stmt.loc.start.line - prevEndLine - 1;
+                if (emptyLines > 0) {
+                    state.write(lineEnd.repeat(emptyLines));
+                }
+            }
+
+            state.write(indent);
+            this[stmt.type](stmt, state);
+            state.write(lineEnd);
+
+            prevEndLine = stmt.loc ? stmt.loc.end.line : null;
+        }
+    },
     ImportDeclaration(node, state) {
         state.write("import ");
         const { specifiers, attributes } = node;
@@ -28,7 +56,7 @@ const customGenerator = {
 
             if (i < length) {
                 state.write("{ ");
-                for (;;) {
+                for (; ;) {
                     const specifier = specifiers[i];
                     const { name } = specifier.imported;
                     state.write(name, specifier);
@@ -62,29 +90,14 @@ const customGenerator = {
     }
 };
 
-const printWithLayout = (ast, layout = {}) => {
-    const {
-        indent = "  ",
-        lineEnd = "\n",
-        leadingBlankLines = 0,
-        trailingNewline = false,
-        blankLinesBefore = []
-    } = layout;
-
-    const options = { indent, lineEnd, generator: customGenerator };
-
-    if (ast?.type !== "Program" || !Array.isArray(ast.body)) {
-        return generate(ast, options);
-    }
-
-    const parts = ast.body.map((statement, index) => {
-        const code = generate(statement, options).trimEnd();
-        const gap = index === 0 ? leadingBlankLines : (blankLinesBefore[index] ?? 0);
-        const prefix = index === 0 ? lineEnd.repeat(gap) : lineEnd.repeat(1 + gap);
-        return prefix + code;
+const printWithLayout = (ast) => {
+    const output = generate(ast, {
+        indent: "  ",
+        lineEnd: "\n",
+        generator: customGenerator
     });
 
-    return parts.join("") + (trailingNewline ? lineEnd : "");
+    return output;
 };
 
 export default printWithLayout;

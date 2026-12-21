@@ -8,15 +8,14 @@ const createEditor = (elementId, value, language, readOnly = false) =>
         options: { readOnly }
     }).initialize();
 
-const startFunc = async ({ proofAstText, proofLayoutText, workingAstText }) => {
-    const [proofAstEditor, proofLayoutEditor, workingAstEditor, renderedJsEditor] = await Promise.all([
+const startFunc = async ({ proofAstText, workingAstText }) => {
+    const [proofAstEditor, workingAstEditor, renderedJsEditor] = await Promise.all([
         createEditor("proofAstEditorId", proofAstText, "json", true),
-        createEditor("proofLayoutEditorId", proofLayoutText, "json", true),
         createEditor("workingAstEditorId", workingAstText, "json", false),
         createEditor("renderedJsEditorId", "", "javascript", true)
     ]);
 
-    return { proofAstEditor, proofLayoutEditor, workingAstEditor, renderedJsEditor };
+    return { proofAstEditor, workingAstEditor, renderedJsEditor };
 };
 
 export default startFunc;

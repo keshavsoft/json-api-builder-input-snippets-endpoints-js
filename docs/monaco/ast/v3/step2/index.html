@@ -15,6 +15,7 @@
             gap: 0.75rem;
             min-height: 0;
         }
+
         .editor-card {
             flex: 1 1 0;
             min-height: 0;
@@ -29,8 +30,10 @@
             <div class="studio-links">
                 <a href="../step1/" target="ks-endpoints-js-step1">&larr; Step 1</a>
                 <a class="is-current" href="../step2/">Step 2</a>
-                <a href="https://github.com/keshavsoft/json-api-builder-input-snippets-endpoints-js" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.npmjs.com/package/json-api-builder-input-snippets-endpoints-js" target="_blank" rel="noopener noreferrer">npm</a>
+                <a href="https://github.com/keshavsoft/json-api-builder-input-snippets-endpoints-js" target="_blank"
+                    rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.npmjs.com/package/json-api-builder-input-snippets-endpoints-js" target="_blank"
+                    rel="noopener noreferrer">npm</a>
             </div>
         </nav>
 
@@ -44,13 +47,6 @@
                     </div>
                     <div id="proofAstEditorId" class="editor-host" aria-label="Initial AST JSON"></div>
                 </div>
-                <div class="editor-card">
-                    <div class="editor-controls">
-                        <label class="col-form-label fw-semibold">Proof · Layout</label>
-                        <span class="badge rounded-pill text-bg-light border ms-auto">read-only</span>
-                    </div>
-                    <div id="proofLayoutEditorId" class="editor-host" aria-label="Initial Layout JSON"></div>
-                </div>
             </div>
 
             <!-- Pane 2: Working AST (Single source of truth, cumulative hook js) -->
@@ -58,9 +54,12 @@
                 <div class="editor-card">
                     <div class="editor-controls flex-wrap">
                         <label for="folderNameInputId" class="col-form-label">Prefix</label>
-                        <input id="folderNameInputId" type="text" class="form-control form-control-sm" style="width: 84px;" value="" placeholder="optional" aria-label="Route prefix">
-                        <select id="fileNameSelectId" class="form-select form-select-sm w-auto" aria-label="CRUD operation"></select>
-                        <button id="hookJsButtonId" class="btn btn-primary btn-sm text-nowrap ms-auto" type="button">hook js</button>
+                        <input id="folderNameInputId" type="text" class="form-control form-control-sm"
+                            style="width: 84px;" value="" placeholder="optional" aria-label="Route prefix">
+                        <select id="fileNameSelectId" class="form-select form-select-sm w-auto"
+                            aria-label="CRUD operation"></select>
+                        <button id="hookJsButtonId" class="btn btn-primary btn-sm text-nowrap ms-auto"
+                            type="button">hook js</button>
                     </div>
                     <div id="workingAstEditorId" class="editor-host" aria-label="Working mutated AST JSON"></div>
                     <div id="workingAstFooterId" class="editor-footer" aria-live="polite"></div>
@@ -72,9 +71,12 @@
                 <div class="editor-card">
                     <div class="editor-controls">
                         <label id="selectedKeyId" class="col-form-label fw-semibold">Renderer · JS</label>
-                        <span id="statusBadgeId" class="badge rounded-pill text-bg-light border match-count-badge" aria-live="polite"></span>
-                        <button id="generateRightJsButtonId" class="btn btn-primary btn-sm text-nowrap ms-auto" type="button">generate js</button>
-                        <button id="copyJsButtonId" class="btn btn-success btn-sm text-nowrap" type="button">Copy JS</button>
+                        <span id="statusBadgeId" class="badge rounded-pill text-bg-light border match-count-badge"
+                            aria-live="polite"></span>
+                        <button id="generateRightJsButtonId" class="btn btn-primary btn-sm text-nowrap ms-auto"
+                            type="button">generate js</button>
+                        <button id="copyJsButtonId" class="btn btn-success btn-sm text-nowrap" type="button">Copy
+                            JS</button>
                     </div>
                     <div id="renderedJsEditorId" class="editor-host" aria-label="Rendered JavaScript"></div>
                     <div id="renderedJsFooterId" class="editor-footer" aria-live="polite"></div>
@@ -86,7 +88,10 @@
             <a href="../index.html" class="studio-footer-link">&larr; Monaco v2</a>
             <div class="studio-footer-source">
                 <span id="srcVersionId" class="studio-footer-version">src: v2</span>
-                <a id="sourceStatusId" class="studio-footer-url" href="https://keshavsoft.github.io/json-api-builder-input-snippets-endpoints-js/json/v2/snippets.json" target="_blank" rel="noopener noreferrer">https://keshavsoft.github.io/json-api-builder-input-snippets-endpoints-js/json/v2/snippets.json</a>
+                <a id="sourceStatusId" class="studio-footer-url"
+                    href="https://keshavsoft.github.io/json-api-builder-input-snippets-endpoints-js/json/v2/snippets.json"
+                    target="_blank"
+                    rel="noopener noreferrer">https://keshavsoft.github.io/json-api-builder-input-snippets-endpoints-js/json/v2/snippets.json</a>
             </div>
         </footer>
     </main>

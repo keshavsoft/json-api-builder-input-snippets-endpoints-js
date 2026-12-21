@@ -43,7 +43,7 @@ const startFunc = (baseAst, baseLayout, state) => {
     if (usageAst) {
         const usageToInsert = replacePlaceholders(usageAst, replacements);
 
-        baseAst.body.splice(startIndex - 1, 0, usageToInsert);
+        baseAst.body.splice(startIndex, 0, usageToInsert);
     };
 
     return baseAst;
