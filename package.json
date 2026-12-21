@@ -1,0 +1,46 @@
+{
+  "name": "json-api-builder-input-snippets-endpoints-js",
+  "version": "1.1.1",
+  "description": "Hono routes.js AST snippets and guidelines for KeshavSoft JSON API Builder.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "license": "MIT",
+  "author": "KeshavSoft",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/json-api-builder-input-snippets-endpoints-js.git"
+  },
+  "homepage": "https://keshavsoft.github.io/json-api-builder-input-snippets-endpoints-js/",
+  "bugs": {
+    "url": "https://github.com/keshavsoft/json-api-builder-input-snippets-endpoints-js/issues"
+  },
+  "keywords": [
+    "keshavsoft",
+    "json-api-builder",
+    "hono",
+    "estree",
+    "snippets",
+    "routes"
+  ],
+  "scripts": {
+    "build:json": "node scripts/sync-latest-json.mjs",
+    "test": "node --test",
+    "check:json": "node scripts/check-json.mjs",
+    "prepack": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
