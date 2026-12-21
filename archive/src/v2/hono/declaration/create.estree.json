@@ -1,0 +1,87 @@
+{
+  "type": "VariableDeclaration",
+  "kind": "const",
+  "declarations": [
+    {
+      "type": "VariableDeclarator",
+      "id": {
+        "type": "Identifier",
+        "name": "__LOCAL_NAME__"
+      },
+      "init": {
+        "type": "ArrowFunctionExpression",
+        "async": true,
+        "expression": false,
+        "params": [
+          {
+            "type": "Identifier",
+            "name": "c"
+          }
+        ],
+        "body": {
+          "type": "BlockStatement",
+          "body": [
+            {
+              "type": "ReturnStatement",
+              "argument": {
+                "type": "CallExpression",
+                "callee": {
+                  "type": "MemberExpression",
+                  "computed": false,
+                  "object": {
+                    "type": "Identifier",
+                    "name": "c"
+                  },
+                  "property": {
+                    "type": "Identifier",
+                    "name": "json"
+                  }
+                },
+                "arguments": [
+                  {
+                    "type": "ObjectExpression",
+                    "properties": [
+                      {
+                        "type": "Property",
+                        "kind": "init",
+                        "key": {
+                          "type": "Identifier",
+                          "name": "ok"
+                        },
+                        "value": {
+                          "type": "Literal",
+                          "value": true,
+                          "raw": "true"
+                        },
+                        "method": false,
+                        "shorthand": false,
+                        "computed": false
+                      },
+                      {
+                        "type": "Property",
+                        "kind": "init",
+                        "key": {
+                          "type": "Identifier",
+                          "name": "action"
+                        },
+                        "value": {
+                          "type": "Literal",
+                          "value": "create",
+                          "raw": "\"create\""
+                        },
+                        "method": false,
+                        "shorthand": false,
+                        "computed": false
+                      }
+                    ]
+                  }
+                ],
+                "optional": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
