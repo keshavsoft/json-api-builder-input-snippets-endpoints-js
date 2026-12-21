@@ -24,8 +24,12 @@ const startFunc = (baseAst, baseLayout, state) => {
     const usageAst = state.snippets?.usage?.[opName];
 
     const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst);
-    const startIndex = knowledge?.exports?.startIndex;
-    console.log("knowledge : ", knowledge, baseAst);
+    const insertIndex = guidelines?.usage?.insertIndex;
+    // const startIndex = knowledge?.exports?.startIndex;
+    // console.log("knowledge : ", knowledge, baseAst);
+
+    const startIndex = eval(insertIndex);
+
 
     if (usageAst) {
         const usageToInsert = replacePlaceholders(usageAst, replacements);

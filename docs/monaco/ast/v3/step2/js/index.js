@@ -3,7 +3,7 @@ import addListeners from "./addListeners/index.js";
 
 import templatesJson from "https://keshavsoft.github.io/json-api-builder-input-templates-routes-js/json/v2/templates.json" with { type: "json" };
 
-import snippetsJson from "../../../../../json/v2/snippets.json" with { type: "json" };
+import snippetsJson from "../../../../../json/v4/snippets.json" with { type: "json" };
 
 const renderOpsDropdown = (usage, selectedName) => {
     const selectEl = document.getElementById("fileNameSelectId");
@@ -40,7 +40,7 @@ const start = async () => {
         workingAstText: JSON.stringify(templatesJson?.estree, null, 2)
     });
 
-    addListeners({ editors: editorInstances, state });
+    addListeners({ editors: editorInstances, state, snippetsJson });
 };
 
 start().catch(console.error);

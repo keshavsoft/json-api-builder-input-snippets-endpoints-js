@@ -5,10 +5,12 @@ import declaration from "./declaration.js";
 import usage from "./usage.js";
 
 const startFunc = (getContext) => () => {
-    const { editors, state } = getContext();
+    const { editors, state, snippetsJson } = getContext();
     try {
+        console.log("snippetsJson : ", snippetsJson);
+
         const currentAst = JSON.parse(editors.workingAstEditor.getValue());
-        const afterDeclaration = declaration(currentAst, state.workingLayout, state);
+        const afterDeclaration = declaration(currentAst, snippetsJson?.guidelines, state);
         const afterUsage = usage(afterDeclaration, state.workingLayout, state);
 
         const astText = JSON.stringify(afterUsage, null, 2);
