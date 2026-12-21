@@ -29,7 +29,8 @@ const startFunc = (baseAst, baseLayout, state) => {
 
     if (usageAst) {
         const usageToInsert = replacePlaceholders(usageAst, replacements);
-        insertStatementAndShift(baseAst, startIndex, usageToInsert);
+        const blankLinesAfter = guidelines.usage?.blankLinesAfter ?? 0;
+        insertStatementAndShift(baseAst, startIndex, usageToInsert, blankLinesAfter);
     };
 
     return baseAst;

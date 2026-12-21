@@ -28,7 +28,8 @@ const startFunc = (baseAst, baseLayout, state) => {
     if (declarationAst) {
         const declarationToInsert = replacePlaceholders(declarationAst, replacements);
         const insertIndex = Number.isInteger(startIndex) ? startIndex + 1 : baseAst.body.length;
-        insertStatementAndShift(baseAst, insertIndex, declarationToInsert);
+        const blankLinesAfter = state.snippets?.guidelines?.declaration?.blankLinesAfter ?? 0;
+        insertStatementAndShift(baseAst, insertIndex, declarationToInsert, blankLinesAfter);
     };
 
     return baseAst;

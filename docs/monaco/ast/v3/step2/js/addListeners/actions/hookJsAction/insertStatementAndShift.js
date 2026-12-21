@@ -27,7 +27,7 @@ const shiftNodePositions = (node, characterDelta, lineDelta) => {
     }
 };
 
-const insertStatementAndShift = (program, requestedIndex, statement) => {
+const insertStatementAndShift = (program, requestedIndex, statement, blankLinesAfter = 0) => {
     const body = program.body ?? [];
     const insertIndex = Number.isInteger(requestedIndex)
         ? Math.max(0, Math.min(requestedIndex, body.length))
@@ -36,8 +36,9 @@ const insertStatementAndShift = (program, requestedIndex, statement) => {
     const previous = body[insertIndex - 1];
     const generatedCode = generate(statement, { indent: "  ", lineEnd: "\n" });
     const internalLineBreaks = (generatedCode.match(/\r\n|\r|\n/g) ?? []).length;
-    const characterDelta = generatedCode.length + 1;
-    const lineDelta = internalLineBreaks + 1;
+    const trailingGap = Number.isInteger(blankLinesAfter) ? Math.max(0, blankLinesAfter) : 0;
+    const characterDelta = generatedCode.length + 1 + trailingGap;
+    const lineDelta = internalLineBreaks + 1 + trailingGap;
 
     const startOffset = Number.isInteger(anchor?.start)
         ? anchor.start
