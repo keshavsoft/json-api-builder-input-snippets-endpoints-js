@@ -1,0 +1,27 @@
+[
+  {
+    "event": "input",
+    "selector": "#folderNameInputId",
+    "action": "changeFolderAction"
+  },
+  {
+    "event": "change",
+    "selector": "#fileNameSelectId",
+    "action": "changeFileAction"
+  },
+  {
+    "event": "click",
+    "selector": "#hookJsButtonId",
+    "action": "hookJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#generateRightJsButtonId",
+    "action": "generateRightJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyJsButtonId",
+    "action": "copyJsAction"
+  }
+]

@@ -1,5 +1,10 @@
 # json-api-builder-input-snippets-endpoints-js
 
+[![npm version](https://img.shields.io/npm/v/json-api-builder-input-snippets-endpoints-js.svg)](https://www.npmjs.com/package/json-api-builder-input-snippets-endpoints-js)
+[![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://keshavsoft.github.io/json-api-builder-input-snippets-endpoints-js/)
+[![Snippets Docs](https://img.shields.io/badge/unified-Snippets%20Docs-indigo)](https://keshavsoft.github.io/json-api-builder-input-snippets-docs/)
+[![GitHub](https://img.shields.io/badge/repo-GitHub-181717)](https://github.com/keshavsoft/json-api-builder-input-snippets-endpoints-js)
+
 > Hono `endPoints.js` ESTree AST snippets (`import`, `declaration`, `usage`) and `ast-knowledge` insertion guidelines for KeshavSoft JSON API Builder.
 
 **Hono · ESTree · JSON · ESM**
