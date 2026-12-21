@@ -1,15 +1,19 @@
 import { updateWorkingAstFooter } from "../uiStatus.js";
-import hookEndpointSnippet from "./hookEndpointSnippet.js";
+// import hookEndpointSnippet from "./hookEndpointSnippet.js";
+
+import declaration from "./declaration.js";
+import usage from "./usage.js";
 
 const startFunc = (getContext) => () => {
     const { editors, state } = getContext();
     try {
         const currentAst = JSON.parse(editors.workingAstEditor.getValue());
-        const { hookedAst, hookedLayout } = hookEndpointSnippet(currentAst, state.workingLayout, state);
-        state.workingAst = hookedAst;
-        state.workingLayout = hookedLayout;
+        const afterDeclaration = declaration(currentAst, state.workingLayout, state);
+        const afterUsage = usage(afterDeclaration, state.workingLayout, state);
 
-        const astText = JSON.stringify(hookedAst, null, 2);
+        console.log("afterUsage : ", afterUsage);
+
+        const astText = JSON.stringify(afterUsage, null, 2);
 
         editors.workingAstEditor.setValue(astText);
 

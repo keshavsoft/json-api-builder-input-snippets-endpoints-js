@@ -39,17 +39,17 @@ const startFunc = (baseAst, baseLayout, state) => {
 
     const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst);
     const startIndex = knowledge?.variableDeclaration?.endIndex;
-    const body = [...(baseAst.body ?? [])];
+    // const body = [...(baseAst.body ?? [])];
 
     if (declarationAst) {
         const declarationToInsert = replacePlaceholders(declarationAst, replacements);
 
-        console.log("declarationToInsert : ", declarationToInsert);
-
+        baseAst.body.splice(startIndex + 1, 0, declarationToInsert);
     };
 
-    console.log("dec : ", startIndex, body);
-
+    return {
+        hookedAst: baseAst
+    };
 };
 
 const startFunc1 = (baseAst, baseLayout, state) => {
