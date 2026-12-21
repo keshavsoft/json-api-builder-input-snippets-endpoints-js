@@ -1,8 +1,8 @@
 import editors from "./editors/index.js";
 import addListeners from "./addListeners/index.js";
 
-import snippetsJson from "../../../../../json/v1/snippets.json" with { type: "json" };
-import templatesJson from "../../../../../../../templates/json-api-builder-input-templates-endpoints-js/docs/json/v2/templates.json" with { type: "json" };
+import templatesJson from "https://keshavsoft.github.io/json-api-builder-input-templates-endpoints-js/json/v2/templates.json" with { type: "json" };
+import snippetsJson from "https://keshavsoft.github.io/json-api-builder-input-snippets-endpoints-js/json/v1/snippets.json" with { type: "json" };
 
 const renderHandlerDropdown = (handlers, selectedName) => {
     const selectEl = document.getElementById("fileNameSelectId");

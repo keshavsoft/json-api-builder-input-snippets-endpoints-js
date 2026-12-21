@@ -2,7 +2,7 @@ import editors from "./editors/index.js";
 import addListeners from "./addListeners/index.js";
 import actions from "./addListeners/actions.js";
 
-import templatesJson from "../../../../../../../templates/json-api-builder-input-templates-endpoints-js/docs/json/v2/templates.json" with { type: "json" };
+import templatesJson from "https://keshavsoft.github.io/json-api-builder-input-templates-endpoints-js/json/v2/templates.json" with { type: "json" };
 
 const createState = (bundle) => ({
     activeTab: "ast",
