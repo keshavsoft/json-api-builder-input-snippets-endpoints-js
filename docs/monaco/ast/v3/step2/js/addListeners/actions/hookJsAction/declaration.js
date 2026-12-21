@@ -1,3 +1,5 @@
+import insertStatementAndShift from "./insertStatementAndShift.js";
+
 const replacePlaceholders = (node, replacements) => {
     const raw = JSON.stringify(node);
     let updated = raw;
@@ -5,21 +7,6 @@ const replacePlaceholders = (node, replacements) => {
         updated = updated.split(token).join(value);
     }
     return JSON.parse(updated);
-};
-
-const resolveInsertIndex = (knowledge, rule = {}) => {
-    if (rule.insertAfter === "routeCalls[scope=program].last.index") {
-        const programCalls = (knowledge.routeCalls ?? []).filter((call) => call.scope === "program");
-        if (programCalls.length > 0) {
-            return programCalls[programCalls.length - 1].index + 1;
-        }
-    }
-
-    if (rule.fallbackBefore === "exports.defaultExport.index" && knowledge.exports.defaultExport) {
-        return knowledge.exports.defaultExport.index;
-    }
-
-    return knowledge.summary.totalStatements;
 };
 
 const startFunc = (baseAst, baseLayout, state) => {
@@ -32,19 +19,16 @@ const startFunc = (baseAst, baseLayout, state) => {
         __LOCAL_NAME__: localName,
         __ROUTE_PATH__: routePath
     };
-    // console.log("state : ", state);
-    const guidelines = state.snippets?.guidelines ?? {};
+
     const declarationAst = state.snippets?.declaration?.[opName];
-    const usageAst = state.snippets?.usage?.[opName];
 
     const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst);
     const startIndex = knowledge?.variableDeclaration?.endIndex;
-    // const body = [...(baseAst.body ?? [])];
 
     if (declarationAst) {
         const declarationToInsert = replacePlaceholders(declarationAst, replacements);
-
-        baseAst.body.splice(startIndex + 1, 0, declarationToInsert);
+        const insertIndex = Number.isInteger(startIndex) ? startIndex + 1 : baseAst.body.length;
+        insertStatementAndShift(baseAst, insertIndex, declarationToInsert);
     };
 
     return baseAst;

@@ -11,8 +11,6 @@ const startFunc = (getContext) => () => {
         const afterDeclaration = declaration(currentAst, state.workingLayout, state);
         const afterUsage = usage(afterDeclaration, state.workingLayout, state);
 
-        console.log("afterUsage : ", afterUsage);
-
         const astText = JSON.stringify(afterUsage, null, 2);
 
         editors.workingAstEditor.setValue(astText);
