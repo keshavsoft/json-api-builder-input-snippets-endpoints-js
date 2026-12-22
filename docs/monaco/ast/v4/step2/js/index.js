@@ -3,7 +3,7 @@ import addListeners from "./addListeners/index.js";
 
 import templatesJson from "https://keshavsoft.github.io/json-api-builder-input-templates-routes-js/json/v2/templates.json" with { type: "json" };
 
-import snippetsJson from "../../../../../json/v4/snippets.json" with { type: "json" };
+import snippetsJson from "../../../../../json/v5/snippets.json" with { type: "json" };
 
 const renderOpsDropdown = (usage, selectedName) => {
     const selectEl = document.getElementById("fileNameSelectId");

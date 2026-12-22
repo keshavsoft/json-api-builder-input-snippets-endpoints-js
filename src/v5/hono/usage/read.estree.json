@@ -1,0 +1,30 @@
+{
+  "type": "ExpressionStatement",
+  "expression": {
+    "type": "CallExpression",
+    "callee": {
+      "type": "MemberExpression",
+      "computed": false,
+      "object": {
+        "type": "Identifier",
+        "name": "endPoints"
+      },
+      "property": {
+        "type": "Identifier",
+        "name": "get"
+      }
+    },
+    "arguments": [
+      {
+        "type": "Literal",
+        "value": "poka",
+        "raw": "\"poka\""
+      },
+      {
+        "type": "Identifier",
+        "name": "raka"
+      }
+    ],
+    "optional": false
+  }
+}

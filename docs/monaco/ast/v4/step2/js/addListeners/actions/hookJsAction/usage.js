@@ -1,13 +1,4 @@
-import insertStatementAndShift from "./insertStatementAndShift.js";
-
-const replacePlaceholders = (node, replacements) => {
-    const raw = JSON.stringify(node);
-    let updated = raw;
-    for (const [token, value] of Object.entries(replacements)) {
-        updated = updated.split(token).join(value);
-    }
-    return JSON.parse(updated);
-};
+import common from "./common.js";
 
 const startFunc = (baseAst, baseLayout, state) => {
     const opName = state.fileName;
@@ -16,25 +7,18 @@ const startFunc = (baseAst, baseLayout, state) => {
     const routePath = prefix ? `/${prefix}/${opName}` : `/${opName}`;
 
     const replacements = {
-        __LOCAL_NAME__: localName,
-        __ROUTE_PATH__: routePath
+        raka: localName,
+        poka: routePath
     };
-    // console.log("state : ", state);
+    console.log("replacements : ", replacements);
     const guidelines = state.snippets?.guidelines ?? {};
     const usageAst = state.snippets?.usage?.[opName];
-
-    const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst);
-    const insertIndex = guidelines?.usage?.insertIndex;
-    // const startIndex = knowledge?.exports?.startIndex;
-    // console.log("knowledge : ", knowledge, baseAst);
-
-    const startIndex = eval(insertIndex);
-
+    const insertIndexString = guidelines?.usage?.insertIndex;
 
     if (usageAst) {
-        const usageToInsert = replacePlaceholders(usageAst, replacements);
         const blankLinesAfter = guidelines.usage?.blankLinesAfter ?? 0;
-        insertStatementAndShift(baseAst, startIndex, usageToInsert, blankLinesAfter);
+
+        common(baseAst, insertIndexString, blankLinesAfter, usageAst, replacements);
     };
 
     return baseAst;

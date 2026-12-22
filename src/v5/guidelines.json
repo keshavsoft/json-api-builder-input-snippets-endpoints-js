@@ -1,0 +1,21 @@
+{
+  "import": {
+    "insertAfter": "imports.endIndex",
+    "fallbackIndex": 0,
+    "blankLinesBefore": 0
+  },
+  "declaration": {
+    "insertIndex": "knowledge?.variableDeclaration?.endIndex",
+    "insertAfter": "routeCalls[scope=program].last.index",
+    "fallbackBefore": "exports.defaultExport.index",
+    "blankLinesBefore": 1,
+    "blankLinesAfter": 1
+  },
+  "usage": {
+    "insertIndex": "knowledge?.exports?.startIndex",
+    "insertAfter": "routeCalls[scope=program].last.index",
+    "fallbackBefore": "exports.defaultExport.index",
+    "blankLinesBefore": 1,
+    "blankLinesAfter": 1
+  }
+}

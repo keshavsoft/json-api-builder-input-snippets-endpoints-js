@@ -1,0 +1,497 @@
+{
+  "technology": "hono",
+  "guidelines": {
+    "import": {
+      "insertAfter": "imports.endIndex",
+      "fallbackIndex": 0,
+      "blankLinesBefore": 0
+    },
+    "declaration": {
+      "insertIndex": "knowledge?.variableDeclaration?.endIndex",
+      "insertAfter": "routeCalls[scope=program].last.index",
+      "fallbackBefore": "exports.defaultExport.index",
+      "blankLinesBefore": 1,
+      "blankLinesAfter": 1
+    },
+    "usage": {
+      "insertIndex": "knowledge?.exports?.startIndex",
+      "insertAfter": "routeCalls[scope=program].last.index",
+      "fallbackBefore": "exports.defaultExport.index",
+      "blankLinesBefore": 1,
+      "blankLinesAfter": 1
+    }
+  },
+  "import": {},
+  "declaration": {
+    "create": {
+      "type": "VariableDeclaration",
+      "kind": "const",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
+            "name": "__LOCAL_NAME__"
+          },
+          "init": {
+            "type": "ArrowFunctionExpression",
+            "async": true,
+            "expression": false,
+            "params": [
+              {
+                "type": "Identifier",
+                "name": "c"
+              }
+            ],
+            "body": {
+              "type": "BlockStatement",
+              "body": [
+                {
+                  "type": "ReturnStatement",
+                  "argument": {
+                    "type": "CallExpression",
+                    "callee": {
+                      "type": "MemberExpression",
+                      "computed": false,
+                      "object": {
+                        "type": "Identifier",
+                        "name": "c"
+                      },
+                      "property": {
+                        "type": "Identifier",
+                        "name": "json"
+                      }
+                    },
+                    "arguments": [
+                      {
+                        "type": "ObjectExpression",
+                        "properties": [
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "ok"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": true,
+                              "raw": "true"
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          },
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "action"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": "create",
+                              "raw": "\"create\""
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          }
+                        ]
+                      }
+                    ],
+                    "optional": false
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "read": {
+      "type": "VariableDeclaration",
+      "kind": "const",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
+            "name": "poka"
+          },
+          "init": {
+            "type": "ArrowFunctionExpression",
+            "async": true,
+            "expression": false,
+            "params": [
+              {
+                "type": "Identifier",
+                "name": "c"
+              }
+            ],
+            "body": {
+              "type": "BlockStatement",
+              "body": [
+                {
+                  "type": "ReturnStatement",
+                  "argument": {
+                    "type": "CallExpression",
+                    "callee": {
+                      "type": "MemberExpression",
+                      "computed": false,
+                      "object": {
+                        "type": "Identifier",
+                        "name": "c"
+                      },
+                      "property": {
+                        "type": "Identifier",
+                        "name": "json"
+                      }
+                    },
+                    "arguments": [
+                      {
+                        "type": "ObjectExpression",
+                        "properties": [
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "ok"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": true,
+                              "raw": "true"
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          },
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "action"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": "read",
+                              "raw": "\"read\""
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          }
+                        ]
+                      }
+                    ],
+                    "optional": false
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "update": {
+      "type": "VariableDeclaration",
+      "kind": "const",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
+            "name": "__LOCAL_NAME__"
+          },
+          "init": {
+            "type": "ArrowFunctionExpression",
+            "async": true,
+            "expression": false,
+            "params": [
+              {
+                "type": "Identifier",
+                "name": "c"
+              }
+            ],
+            "body": {
+              "type": "BlockStatement",
+              "body": [
+                {
+                  "type": "ReturnStatement",
+                  "argument": {
+                    "type": "CallExpression",
+                    "callee": {
+                      "type": "MemberExpression",
+                      "computed": false,
+                      "object": {
+                        "type": "Identifier",
+                        "name": "c"
+                      },
+                      "property": {
+                        "type": "Identifier",
+                        "name": "json"
+                      }
+                    },
+                    "arguments": [
+                      {
+                        "type": "ObjectExpression",
+                        "properties": [
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "ok"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": true,
+                              "raw": "true"
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          },
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "action"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": "update",
+                              "raw": "\"update\""
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          }
+                        ]
+                      }
+                    ],
+                    "optional": false
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "delete": {
+      "type": "VariableDeclaration",
+      "kind": "const",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
+            "name": "__LOCAL_NAME__"
+          },
+          "init": {
+            "type": "ArrowFunctionExpression",
+            "async": true,
+            "expression": false,
+            "params": [
+              {
+                "type": "Identifier",
+                "name": "c"
+              }
+            ],
+            "body": {
+              "type": "BlockStatement",
+              "body": [
+                {
+                  "type": "ReturnStatement",
+                  "argument": {
+                    "type": "CallExpression",
+                    "callee": {
+                      "type": "MemberExpression",
+                      "computed": false,
+                      "object": {
+                        "type": "Identifier",
+                        "name": "c"
+                      },
+                      "property": {
+                        "type": "Identifier",
+                        "name": "json"
+                      }
+                    },
+                    "arguments": [
+                      {
+                        "type": "ObjectExpression",
+                        "properties": [
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "ok"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": true,
+                              "raw": "true"
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          },
+                          {
+                            "type": "Property",
+                            "kind": "init",
+                            "key": {
+                              "type": "Identifier",
+                              "name": "action"
+                            },
+                            "value": {
+                              "type": "Literal",
+                              "value": "delete",
+                              "raw": "\"delete\""
+                            },
+                            "method": false,
+                            "shorthand": false,
+                            "computed": false
+                          }
+                        ]
+                      }
+                    ],
+                    "optional": false
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "usage": {
+    "create": {
+      "type": "ExpressionStatement",
+      "expression": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "MemberExpression",
+          "computed": false,
+          "object": {
+            "type": "Identifier",
+            "name": "endPoints"
+          },
+          "property": {
+            "type": "Identifier",
+            "name": "post"
+          }
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": "__ROUTE_PATH__",
+            "raw": "\"__ROUTE_PATH__\""
+          },
+          {
+            "type": "Identifier",
+            "name": "__LOCAL_NAME__"
+          }
+        ],
+        "optional": false
+      }
+    },
+    "read": {
+      "type": "ExpressionStatement",
+      "expression": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "MemberExpression",
+          "computed": false,
+          "object": {
+            "type": "Identifier",
+            "name": "endPoints"
+          },
+          "property": {
+            "type": "Identifier",
+            "name": "get"
+          }
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": "poka",
+            "raw": "\"poka\""
+          },
+          {
+            "type": "Identifier",
+            "name": "raka"
+          }
+        ],
+        "optional": false
+      }
+    },
+    "update": {
+      "type": "ExpressionStatement",
+      "expression": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "MemberExpression",
+          "computed": false,
+          "object": {
+            "type": "Identifier",
+            "name": "endPoints"
+          },
+          "property": {
+            "type": "Identifier",
+            "name": "put"
+          }
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": "__ROUTE_PATH__",
+            "raw": "\"__ROUTE_PATH__\""
+          },
+          {
+            "type": "Identifier",
+            "name": "__LOCAL_NAME__"
+          }
+        ],
+        "optional": false
+      }
+    },
+    "delete": {
+      "type": "ExpressionStatement",
+      "expression": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "MemberExpression",
+          "computed": false,
+          "object": {
+            "type": "Identifier",
+            "name": "endPoints"
+          },
+          "property": {
+            "type": "Identifier",
+            "name": "delete"
+          }
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": "__ROUTE_PATH__",
+            "raw": "\"__ROUTE_PATH__\""
+          },
+          {
+            "type": "Identifier",
+            "name": "__LOCAL_NAME__"
+          }
+        ],
+        "optional": false
+      }
+    }
+  }
+}

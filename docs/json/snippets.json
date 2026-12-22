@@ -118,7 +118,7 @@
           "type": "VariableDeclarator",
           "id": {
             "type": "Identifier",
-            "name": "__LOCAL_NAME__"
+            "name": "poka"
           },
           "init": {
             "type": "ArrowFunctionExpression",
@@ -422,12 +422,12 @@
         "arguments": [
           {
             "type": "Literal",
-            "value": "__ROUTE_PATH__",
-            "raw": "\"__ROUTE_PATH__\""
+            "value": "poka",
+            "raw": "\"poka\""
           },
           {
             "type": "Identifier",
-            "name": "__LOCAL_NAME__"
+            "name": "raka"
           }
         ],
         "optional": false
