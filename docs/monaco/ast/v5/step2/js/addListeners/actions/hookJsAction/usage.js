@@ -1,4 +1,4 @@
-import common from "./common.js";
+// import common from "./common.js";
 
 const startFunc = (baseAst, baseLayout, state) => {
     const opName = state.fileName;
@@ -10,7 +10,7 @@ const startFunc = (baseAst, baseLayout, state) => {
         raka: localName,
         poka: routePath
     };
-    console.log("replacements : ", replacements);
+    // console.log("replacements : ", replacements);
     const guidelines = state.snippets?.guidelines ?? {};
     const usageAst = state.snippets?.usage?.[opName];
     const insertIndexString = guidelines?.usage?.insertIndex;
@@ -18,7 +18,7 @@ const startFunc = (baseAst, baseLayout, state) => {
     if (usageAst) {
         const blankLinesAfter = guidelines.usage?.blankLinesAfter ?? 0;
 
-        common(baseAst, insertIndexString, blankLinesAfter, usageAst, replacements);
+        window.ks.ast.hook.hookFunc(baseAst, insertIndexString, blankLinesAfter, usageAst, replacements);
     };
 
     return baseAst;

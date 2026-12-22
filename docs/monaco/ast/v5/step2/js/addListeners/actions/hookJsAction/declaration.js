@@ -1,4 +1,4 @@
-import common from "./common.js";
+// import common from "./common.js";
 
 const startFunc = (baseAst, guidelines, state) => {
     const opName = state.fileName;
@@ -16,7 +16,7 @@ const startFunc = (baseAst, guidelines, state) => {
             poka: localName
         };
 
-        common(baseAst, insertIndexString, blankLinesAfter, declarationAst, replacements);
+        window.ks.ast.hook.hookFunc(baseAst, insertIndexString, blankLinesAfter, declarationAst, replacements);
     };
 
     return baseAst;
