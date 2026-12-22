@@ -15,7 +15,7 @@ const startFunc = (baseAst, insertIndexString, blankLinesAfter, astToInsert, rep
 
     if (astToInsert) {
         const declarationToInsert = replacePlaceholders(astToInsert, replacements);
-        const insertIndex = Number.isInteger(startIndex) ? startIndex + 1 : baseAst.body.length;
+        const insertIndex = Number.isInteger(startIndex) ? startIndex : baseAst.body.length;
 
         insertStatementAndShift(baseAst, insertIndex, declarationToInsert, blankLinesAfter);
     };
