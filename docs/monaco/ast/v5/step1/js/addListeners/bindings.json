@@ -1,0 +1,22 @@
+[
+  {
+    "event": "click",
+    "selector": "#astTabButtonId",
+    "action": "showAstTabAction"
+  },
+  {
+    "event": "click",
+    "selector": "#layoutTabButtonId",
+    "action": "showLayoutTabAction"
+  },
+  {
+    "event": "click",
+    "selector": "#buildJsButtonId",
+    "action": "buildJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyJsButtonId",
+    "action": "copyJsAction"
+  }
+]
