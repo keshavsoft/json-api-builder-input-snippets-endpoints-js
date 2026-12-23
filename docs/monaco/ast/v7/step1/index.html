@@ -25,6 +25,7 @@
                     <button id="buildJsButtonId" class="query-button" type="button">Build Js</button>
                 </div>
                 <div id="fullJsonEditorId" class="editor-host" aria-label="Editable source JSON"></div>
+                <footer class="editor-footer">Source ESTree AST JSON (<code>templates.routes.estree</code>)</footer>
             </section>
 
             <section class="editor-card" aria-label="JSONPath result">
@@ -34,18 +35,26 @@
                     <button id="copyResultButtonId" class="copy-button" type="button">Copy JSON</button>
                 </div>
                 <div id="resultJsonEditorId" class="editor-host" aria-label="JSONPath result JSON"></div>
+                <footer class="editor-footer">JSONPath query result</footer>
             </section>
 
-            <section class="editor-card" aria-label="JSONPath result">
-                <div class="editor-controls result-controls">
-                    <span id="selectedPathId" class="result-path">Result</span>
-                    <span id="matchCountId" class="match-count-badge" aria-live="polite"></span>
-                    <button id="step2ButtonId" class="copy-button" type="button">Copy JSON</button>
+            <section class="editor-card" aria-label="Step 2 JavaScript output">
+                <div class="editor-controls">
+                    <span class="result-path">Step 2</span>
+                    <button id="step2ButtonId" class="query-button" type="button">Step 2</button>
                 </div>
-                <div id="jsResultEditorId" class="editor-host" aria-label="JSONPath result JSON"></div>
+                <div id="jsResultEditorId" class="editor-host" aria-label="Generated JavaScript"></div>
+                <footer class="editor-footer">Generated JavaScript (via <code>estree-printer</code>)</footer>
             </section>
         </section>
     </main>
+
+    <footer class="workspace-footer">
+        <span>Single Source of Truth (Step 1 — <code>templates.routes.estree</code>):</span>
+        <a href="https://keshavsoft.github.io/json-api-builder-input-templates/json/v5/index.json" target="_blank" rel="noopener noreferrer">
+            https://keshavsoft.github.io/json-api-builder-input-templates/json/v5/index.json
+        </a>
+    </footer>
 
     <script>
         window.require = {

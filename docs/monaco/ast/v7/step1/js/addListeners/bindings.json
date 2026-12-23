@@ -38,5 +38,10 @@
     "event": "click",
     "selector": "#buildJsButtonId",
     "action": "buildJsButtonFunc"
+  },
+  {
+    "event": "click",
+    "selector": "#step2ButtonId",
+    "action": "goToStep2Action"
   }
 ]

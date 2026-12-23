@@ -19,14 +19,47 @@ body {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     background: #f5f7fb;
 }
 
 .workspace {
     width: 100%;
-    height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
     padding: 14px;
+}
+
+.workspace-footer {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-top: 1px solid #dce2ea;
+    background: #fbfcfe;
+    color: #566276;
+    font-size: 12px;
+}
+
+.workspace-footer a {
+    color: #1769d2;
+    text-decoration: none;
+}
+
+.workspace-footer a:hover {
+    text-decoration: underline;
+}
+
+.editor-footer {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    color: #566276;
+    font-size: 12px;
 }
 
 .editor-grid {

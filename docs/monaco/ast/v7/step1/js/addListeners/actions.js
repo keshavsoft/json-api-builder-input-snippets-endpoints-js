@@ -15,6 +15,10 @@ export const actions = {
 
     buildJsButtonFunc: () => buildJs(),
 
+    goToStep2Action: () => {
+        window.location.href = "../step2/";
+    },
+
     queryJsonPathAction: () => {
         runQuery({ strict: true });
         closeSuggestions();
